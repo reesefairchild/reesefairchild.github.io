@@ -1,62 +1,141 @@
-[
-  {
-    "title": "Associate Degree | Columbia Basin College",
-    "start": "2022-09-01",
-    "end": "2024-06-15",
-    "row": 1,
-    "info": "Attended Columbia Basin College in Pasco, Washington, where I completed an Associate in Arts & Sciences with High Honors.",
-    "color": "#69b1e2",
-    "image": "pics/cbc.png",
-    "imageAlt": "Columbia Basin College"
-  },
-  {
-    "title": "Bachelor Degrees | University of Washington",
-    "start": "2024-09-01",
-    "end": null,
-    "row": 1,
-    "info": "Pursuing a BS with Honors in Computer Science and a BA in Mathematics at the Paul G. Allen School of Computer Science & Engineering. Expected graduation: June 2027.",
-    "color": "#4B2E83",
-    "image": "pics/uw.png",
-    "imageAlt": "University of Washington"
-  },
-  {
-    "title": "Undergraduate Researcher | UW Interactive Data Lab",
-    "start": "2025-01-01",
-    "end": null,
-    "row": 2,
-    "info": "Conducting human-computer interaction research with Professor Leilani Battle on human-AI collaboration.",
-    "color": "#7463A6",
-    "image": "pics/idl.png",
-    "imageAlt": "IDL Lab logo"
-  },
-  {
-    "title": "Scholar Fellow and Research Intern | Tunghai University",
-    "start": "2025-07-01",
-    "end": "2025-09-01",
-    "row": 4,
-    "info": "Joined the Process Control Laboratory under Professor Ta-Chen Lin.",
-    "color": "#568B83",
-    "image": "pics/tunghai.png",
-    "imageAlt": "Tunghai University"
-  },
-  {
-    "title": "Undergraduate Teaching Assistant | UW Allen School",
-    "start": "2025-09-01",
-    "end": null,
-    "row": 3,
-    "info": "Teaching assistant for CSE 121, supporting students as they learn foundational programming concepts in Java.",
-    "color": "#B88753",
-    "image": "pics/uw.png",
-    "imageAlt": "University of Washington"
-  },
-  {
-    "title": "Research Intern | The University of Tokyo",
-    "start": "2026-06-20",
-    "end": "2026-08-14",
-    "row": 4,
-    "info": "Joined the Interactive Intelligent Systems Laboratory and ASPIRE Mental Well-Being Intelligence Team under Professor Koji Yatani.",
-    "color": "#B76D79",
-    "image": "pics/utokyo.png",
-    "imageAlt": "The University of Tokyo"
-  }
-]
+{
+  "events": [
+    {
+      "title": "Associate Degree | Columbia Basin College",
+      "start": "2022-09-01",
+      "end": "2024-06-15",
+      "row": 1,
+      "info": "Attended Columbia Basin College in Pasco, Washington, where I completed an Associate in Arts & Sciences with High Honors.",
+      "color": "#69b1e2",
+      "image": "pics/cbc.png",
+      "imageAlt": "Columbia Basin College"
+    },
+    {
+      "title": "Bachelor Degrees | University of Washington",
+      "start": "2024-09-01",
+      "end": null,
+      "row": 1,
+      "info": "Pursuing a BS with Honors in Computer Science and a BA in Mathematics at the Paul G. Allen School of Computer Science & Engineering. Expected graduation: June 2027.",
+      "color": "#4B2E83",
+      "image": "pics/uw.png",
+      "imageAlt": "University of Washington"
+    },
+    {
+      "title": "Undergraduate Researcher | UW Interactive Data Lab",
+      "start": "2025-01-01",
+      "end": null,
+      "row": 2,
+      "info": "Conducting human-computer interaction research with Professor Leilani Battle on human-AI collaboration.",
+      "color": "#7463A6",
+      "image": "pics/idl.png",
+      "imageAlt": "IDL Lab logo"
+    },
+    {
+      "title": "Scholar Fellow and Research Intern | Tunghai University",
+      "start": "2025-07-01",
+      "end": "2025-09-01",
+      "row": 4,
+      "info": "Joined the Process Control Laboratory under Professor Ta-Chen Lin.",
+      "color": "#568B83",
+      "image": "pics/tunghai.png",
+      "imageAlt": "Tunghai University"
+    },
+    {
+      "title": "Undergraduate Teaching Assistant | UW Allen School",
+      "start": "2025-09-01",
+      "end": null,
+      "row": 3,
+      "info": "Teaching assistant for CSE 121, supporting students as they learn foundational programming concepts in Java.",
+      "color": "#B88753",
+      "image": "pics/uw.png",
+      "imageAlt": "University of Washington"
+    },
+    {
+      "title": "Research Intern | The University of Tokyo",
+      "start": "2026-06-20",
+      "end": "2026-08-14",
+      "row": 4,
+      "info": "Joined the Interactive Intelligent Systems Laboratory and ASPIRE Mental Well-Being Intelligence Team under Professor Koji Yatani.",
+      "color": "#B76D79",
+      "image": "pics/utokyo.png",
+      "imageAlt": "The University of Tokyo"
+    },
+    {
+      "title": "Secretary | CBC Japanese Culture Club",
+      "start": "2023-08-01",
+      "end": "2024-06-15",
+      "row": 5,
+      "info": "Served as the secretary for the Columbia Basin College Japanese Culture Club.",
+      "color": "#FFB7C5",
+      "image": "pics/cbc.png",
+      "imageAlt": "Columbia Basin College"
+    },
+    {
+      "title": "Secretary | Q++",
+      "start": "2024-09-01",
+      "end": "2025-06-15",
+      "row": 5,
+      "info": "Served as the secretary for Q++, a student organization at the University of Washington that promotes diversity and inclusion in computer science.",
+      "color": "#90EE90",
+      "image": "pics/q++logo.png",
+      "imageAlt": "Q++"
+    },
+    {
+      "title": "Co-Chair | Q++",
+      "start": "2025-07-01",
+      "end": null,
+      "row": 5,
+      "info": "Served as the co-chair for Q++, a student organization at the University of Washington that promotes diversity and inclusion in computer science.",
+      "color": "#FF7F7F",
+      "image": "pics/q++logo.png",
+      "imageAlt": "Q++"
+    }
+  ],
+  "awards": [
+    {
+      "award": "Lee Prock Endowed Scholarship",
+      "group": "UW CSE Scholarships",
+      "date": "2026-07-01"
+    },
+    {
+      "award": "Gamma Mu Scholarship",
+      "group": "Gamma Mu Foundation",
+      "date": "2026-07-01"
+    },
+    {
+      "award": "Point Persistence Scholarship",
+      "group": "Point Foundation",
+      "date": "2025-12-01"
+    },
+    {
+      "award": "SEIU Local 1948 Scholarship",
+      "group": "Public School Employees of Washington",
+      "date": "2025-07-01"
+    },
+    {
+      "award": "Class of 2016 Endowed Impact and Diversity Scholarship",
+      "group": "UW Alumni and Class Gift Scholarships",
+      "date": "2025-06-01"
+    },
+    {
+      "award": "Continuing Education Scholarship",
+      "group": "Gesa Foundation",
+      "date": "2025-05-01"
+    },
+    {
+      "award": "Baccalaureate Scholarship",
+      "group": "Washington State Opportunity Scholars",
+      "date": "2024-09-01"
+    },
+    {
+      "award": "Burger King Scholarship",
+      "group": "BK Scholars",
+      "date": "2024-04-01"
+    },
+    {
+      "award": "National Rural and Small-Town Recognition Award",
+      "group": "The College Board",
+      "date": "2023-10-01"
+    }
+  ]
+}

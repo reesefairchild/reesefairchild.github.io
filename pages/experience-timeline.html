@@ -124,6 +124,41 @@
         border-bottom: 1px solid #eee8f5;
     }
 
+    .timeline-lane.timeline-notes-lane {
+        height: 1.1rem;
+        border-bottom: 0;
+    }
+
+    .timeline-note-marker {
+        position: absolute;
+        z-index: 3;
+        top: 0.25rem;
+        width: 0.4rem;
+        height: 0.4rem;
+        padding: 0;
+        border: 1px solid #777;
+        border-radius: 50%;
+        background: #777;
+        cursor: pointer;
+        pointer-events: auto;
+        transform: translateX(-50%);
+    }
+
+    .timeline-note-marker.is-award {
+        border-radius: 0;
+        background: #fff;
+    }
+
+    .timeline-note-marker:hover,
+    .timeline-note-marker[aria-expanded="true"] {
+        transform: translateX(-50%) scale(1.35);
+    }
+
+    .timeline-note-marker:focus-visible {
+        outline: 2px solid #24113f;
+        outline-offset: 3px;
+    }
+
     .timeline-event {
         position: absolute;
         top: 0;

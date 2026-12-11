@@ -34,7 +34,32 @@
     }
 
     function formatDate(date) {
-        return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    }
+
+    function parseMonthDate(value) {
+        const match = /^([A-Za-z]+)\.?\.?\s+(\d{4})$/.exec(value.trim());
+        if (!match) throw new Error(`Timeline note has an invalid date: ${value}`);
+        const months = ["jan", "feb", "march", "april", "may", "june", "july", "aug", "sep", "oct", "nov", "dec"];
+        let monthIndex = months.indexOf(match[1].toLowerCase());
+        if (match[1].toLowerCase() === "sept") monthIndex = 8;
+        if (monthIndex < 0) throw new Error(`Timeline note has an invalid month: ${value}`);
+        return new Date(Number(match[2]), monthIndex, 1, 12);
+    }
+
+    function parseNews(text) {
+        const template = document.createElement("template");
+        const news = [];
+        text.split(/\r?\n/).filter(line => line.trim()).forEach(line => {
+            template.innerHTML = line;
+            const item = template.content.querySelector(".news-item") || template.content.firstElementChild;
+            if (!item) return;
+            const match = /^\s*\(([^)]+)\)\s*/.exec(item.textContent);
+            if (!match) return;
+            const info = item.textContent.replace(match[0], "").trim();
+            if (info) news.push({ date: parseMonthDate(match[1]), info });
+        });
+        return news;
     }
 
     function showError(error) {
@@ -42,7 +67,7 @@
         console.error(error);
     }
 
-    function renderTimeline(events) {
+    function renderTimeline(events, awards, news) {
         if (!Array.isArray(events) || events.length === 0) {
             throw new Error("Timeline data must be a non-empty array.");
         }
@@ -95,8 +120,15 @@
             detail.replaceChildren();
 
             const copy = makeElement("div", "timeline-detail-copy");
-            const endLabel = event.end === null ? "Present" : formatDate(event.endDate);
-            copy.append(makeElement("span", "timeline-date", `${formatDate(event.startDate)} – ${endLabel}`));
+            let dateLabel;
+            if (event.end === null) {
+                dateLabel = `${formatDate(event.startDate)} – Present`;
+            } else if (event.startDate.getTime() === event.endDate.getTime()) {
+                dateLabel = formatDate(event.startDate);
+            } else {
+                dateLabel = `${formatDate(event.startDate)} – ${formatDate(event.endDate)}`;
+            }
+            copy.append(makeElement("span", "timeline-date", dateLabel));
             copy.append(makeElement("h3", "", event.title));
             copy.append(makeElement("p", "", event.info));
             detail.append(copy);
@@ -182,8 +214,19 @@
             return { ...event, color, startDate: start, endDate: end };
         }).sort((a, b) => a.startDate - b.startDate || b.endDate - a.endDate);
 
-        const firstDate = new Date(Math.min(...parsedEvents.map(event => event.startDate.getTime())));
-        const lastDate = new Date(Math.max(today.getTime(), ...parsedEvents.map(event => event.endDate.getTime())));
+        const noteDates = [
+            ...news.map(item => item.date),
+            ...awards.map(item => parseDate(item.date, "award date"))
+        ];
+        const firstDate = new Date(Math.min(
+            ...parsedEvents.map(event => event.startDate.getTime()),
+            ...noteDates.map(date => date.getTime())
+        ));
+        const lastDate = new Date(Math.max(
+            today.getTime(),
+            ...parsedEvents.map(event => event.endDate.getTime()),
+            ...noteDates.map(date => date.getTime())
+        ));
         const millisecondsPerDay = 24 * 60 * 60 * 1000;
         const pixelsPerDay = 1.8;
         const edgePadding = 40;
@@ -199,6 +242,8 @@
         for (let index = 0; index < laneCount; index++) {
             lanes.append(makeElement("div", "timeline-lane"));
         }
+        const notesLane = makeElement("div", "timeline-lane timeline-notes-lane");
+        lanes.append(notesLane);
 
         function xPosition(date) {
             return edgePadding + ((date - firstDate) / millisecondsPerDay) * pixelsPerDay;
@@ -282,6 +327,66 @@
             lane.append(eventBar);
         });
 
+        const noteEvents = [
+            ...news.map(item => ({
+                title: "News",
+                startDate: item.date,
+                endDate: item.date,
+                end: item.date.toISOString().slice(0, 10),
+                info: item.info
+            })),
+            ...awards.map(item => {
+                const date = parseDate(item.date, "award date");
+                return {
+                    title: "Award: " + item.award,
+                    startDate: date,
+                    endDate: date,
+                    end: item.date,
+                    info: item.group,
+                    isAward: true
+                };
+            })
+        ].sort((a, b) => a.startDate - b.startDate);
+
+        const notesByDate = new Map();
+        noteEvents.forEach(note => {
+            const dateKey = `${note.startDate.getFullYear()}-${note.startDate.getMonth()}-${note.startDate.getDate()}`;
+            const dateNotes = notesByDate.get(dateKey) || [];
+            dateNotes.push(note);
+            notesByDate.set(dateKey, dateNotes);
+        });
+
+        noteEvents.forEach(note => {
+            const marker = makeElement("button", `timeline-note-marker${note.isAward ? " is-award" : ""}`);
+            marker.type = "button";
+            const dateKey = `${note.startDate.getFullYear()}-${note.startDate.getMonth()}-${note.startDate.getDate()}`;
+            const dateNotes = notesByDate.get(dateKey);
+            const noteIndex = dateNotes.indexOf(note);
+            const offset = (noteIndex - (dateNotes.length - 1) / 2) * 8;
+            marker.style.left = `calc(${xPosition(note.startDate)}px + ${offset}px)`;
+            marker.setAttribute("aria-label", `${note.title}, ${formatDate(note.startDate)}`);
+            marker.setAttribute("aria-controls", "timeline-detail-panel");
+            marker.setAttribute("aria-expanded", "false");
+            marker.title = `${note.title} (${formatDate(note.startDate)})`;
+            marker.addEventListener("pointerenter", () => showDetail(note, marker));
+            marker.addEventListener("pointerleave", () => {
+                if (activeMarker === marker && !isPinned && document.activeElement !== marker) closeDetail();
+            });
+            marker.addEventListener("focus", () => showDetail(note, marker));
+            marker.addEventListener("blur", () => {
+                if (activeMarker === marker && !isPinned && !marker.matches(":hover")) closeDetail();
+            });
+            marker.addEventListener("click", () => {
+                if (activeMarker === marker && isPinned) {
+                    closeDetail();
+                } else {
+                    showDetail(note, marker);
+                    isPinned = true;
+                }
+            });
+            notesLane.append(marker);
+        });
+
         grid.querySelectorAll(".timeline-gridline").forEach(gridline => {
             gridline.style.height = `${lanes.scrollHeight}px`;
         });
@@ -316,9 +421,12 @@
 
     Promise.all([
         fetchResource("pages/experience-timeline.html", "text"),
-        fetchResource("pages/experience-timeline.json", "json")
-    ]).then(([markup, events]) => {
+        fetchResource("pages/experience-timeline.json", "json"),
+        fetchResource("news/news.txt", "text")
+    ]).then(([markup, timelineData, newsText]) => {
         mount.innerHTML = markup;
-        renderTimeline(events);
+        const events = Array.isArray(timelineData) ? timelineData : timelineData.events;
+        const awards = Array.isArray(timelineData) ? [] : (Array.isArray(timelineData.awards) ? timelineData.awards : []);
+        renderTimeline(events, awards, parseNews(""));
     }).catch(showError);
 })();
