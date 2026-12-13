@@ -127,7 +127,9 @@
                 This site is mostly an interactive CV, so feel free to poke around. If you have any questions, want to chat, or have a research opportunity, please don't hesitate to reach out (contact info at the bottom of the page).
             </p>
 
-            <div data-featured-research></div>
+            <!--<div data-featured-research></div> -->
+            <div data-home-extras></div>
+
         </main>
     </div>
 </div>
@@ -160,17 +162,17 @@ fetch("news/news.txt")
     });
 </script>
 <script>
-fetch("pages/featured-research.html")
+fetch("pages/home-extras.html")
     .then(response => {
         if (!response.ok) {
-            throw new Error(`Failed to load featured research: ${response.status}`);
+            throw new Error(`Failed to load home extras: ${response.status}`);
         }
         return response.text();
     })
     .then(markup => {
-        document.querySelectorAll("[data-featured-research]").forEach(container => {
+        document.querySelectorAll("[data-home-extras]").forEach(container => {
             container.innerHTML = markup;
-            const componentScript = container.querySelector("[data-featured-research-script]");
+            const componentScript = container.querySelector("[data-home-extras-script]");
             if (!componentScript) return;
 
             const executableScript = document.createElement("script");

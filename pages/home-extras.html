@@ -1,0 +1,212 @@
+
+<style>
+/* Java terminal */
+.fx-term {
+    margin: 0;
+    min-height: 14.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1d1830;
+    color: #e6e1f5;
+}
+.fx-term-bar {
+    padding: .35rem .9rem;
+    font: .8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: #a79fc4;
+    border-bottom: 1px solid #332b4d;
+}
+.fx-term pre {
+    margin: 0;
+    padding: .75rem .9rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font: .85rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: inherit;
+}
+.fx-term #fx-out {
+    border-top: 1px dashed #332b4d;
+    color: #b8e6c1;
+}
+.fx-term #fx-out:empty { display: none; }
+.fx-term .k { color: #c9a7ff; }
+.fx-term .t { color: #7fd1c7; }
+.fx-term .s { color: #f2c38b; }
+
+.fx-term #fx-out a {
+    color: #b8e6c1;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+.fx-term #fx-out a:hover { color: #fff; }
+
+.fx-caret {
+    display: inline-block;
+    width: .55em;
+    height: 1.05em;
+    vertical-align: text-bottom;
+    background: #e6e1f5;
+    animation: fx-blink 1s steps(1) infinite;
+}
+@keyframes fx-blink { 50% { opacity: 0; } }
+
+.fx-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: .9rem;
+    color: #0d6efd;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 575.98px) {
+    .fx-term pre { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fx-caret { animation: none; }
+}
+</style>
+
+<section aria-label="Explore my website">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:.5rem;">
+        <button type="button" class="fx-link" id="fx-replay">Run again</button>
+    </div>
+
+    <figure class="fx-term" id="fx-term">
+        <div class="fx-term-bar">Reese.java</div>
+        <pre><code id="fx-code"></code></pre>
+        <pre id="fx-out" aria-live="polite"></pre>
+    </figure>
+</section>
+
+<script data-home-extras-script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+
+    const LINKS = [
+        { label: "Research", href: "research.html" },
+        { label: "Experience", href: "experience.html" },
+        { label: "Projects", href: "projects.html" },
+    ];
+
+    const PROGRAM = [
+        'import java.net.URI;',
+        '',
+        'public class Reese {',
+        '    public static void main(String[] args) {',
+        '        System.out.println("Reese Fairchild");',
+        '        System.out.println("Explore my website:");',
+        '',
+        '        printLink("Research", "research.html");',
+        '        printLink("Experience", "experience.html");',
+        '        printLink("Projects", "projects.html");',
+        '    }',
+        '',
+        '    static void printLink(String label, String url) {',
+        '        System.out.println(label + ": " +',
+        '            URI.create(url));',
+        '    }',
+        '}'
+    ].join('\n');
+
+    const PROMPT = '$ java Reese.java';
+    const code = $('fx-code');
+    const out = $('fx-out');
+    const replay = $('fx-replay');
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    let runId = 0;
+
+    const esc = (s) => s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const highlight = (s) => esc(s).replace(
+        /("[^"\n]*"?)|\b(public|class|static|void)\b|\b(String|System)\b/g,
+        (m, str, kw) => str
+            ? `<span class="s">${str}</span>`
+            : kw
+                ? `<span class="k">${kw}</span>`
+                : `<span class="t">${m}</span>`
+    );
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const caret = '<span class="fx-caret"></span>';
+
+    function renderOutput() {
+        out.replaceChildren();
+
+        out.append(document.createTextNode(
+            '$ java Reese.java\n' +
+            'Reese Fairchild\n' +
+            'Explore my website:\n'
+        ));
+
+        LINKS.forEach(({ label, href }) => {
+            out.append(document.createTextNode(label + ': '));
+
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = window.location.origin +
+                (href.startsWith('/') ? href : '/' + href);
+
+            out.append(link);
+            out.append(document.createTextNode('\n'));
+        });
+    }
+
+    async function play() {
+        const id = ++runId;
+
+        code.innerHTML = '';
+        out.replaceChildren();
+
+        if (reduceMotion) {
+            code.innerHTML = highlight(PROGRAM);
+            renderOutput();
+            return;
+        }
+
+        for (let i = 1; i <= PROGRAM.length; i++) {
+            if (id !== runId) return;
+
+            code.innerHTML = highlight(PROGRAM.slice(0, i)) + caret;
+
+            const ch = PROGRAM[i - 1];
+            await wait(ch === '\n' ? 35 : 5);
+        }
+
+        code.innerHTML = highlight(PROGRAM);
+
+        await wait(150);
+        if (id !== runId) return;
+
+        renderOutput();
+    }
+
+    replay.addEventListener('click', play);
+
+    if (reduceMotion) {
+        replay.hidden = true;
+        play();
+    } else if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                play();
+            }
+        }, { threshold: 0.3 });
+
+        observer.observe($('fx-term'));
+    } else {
+        play();
+    }
+})();
+</script>
+
