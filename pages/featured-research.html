@@ -1,11 +1,62 @@
 <style>
+.featured-research-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.featured-research-heading h5 {
+    margin: 0;
+}
+
+.featured-research-hint {
+    margin: 0;
+    color: #6c6872;
+    font-size: 0.9rem;
+}
+
+.featured-research-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 1rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #b7a4cc #f1edf5;
+    scrollbar-width: thin;
+}
+
+.featured-research-track::-webkit-scrollbar {
+    height: 8px;
+}
+
+.featured-research-track::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: #f1edf5;
+}
+
+.featured-research-track::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #b7a4cc;
+}
+
+.featured-research-track:focus-visible {
+    outline: 2px solid #6f42c1;
+    outline-offset: 3px;
+}
+
 .project-card {
+    flex: 0 0 clamp(17rem, 31vw, 22rem);
     border: none;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
+    scroll-snap-align: start;
 }
 
 .project-card:hover {
@@ -32,102 +83,114 @@
 .project-card a.btn {
     align-self: flex-start;
 }
+
+@media (max-width: 575.98px) {
+    .featured-research-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .project-card {
+        flex-basis: min(82vw, 22rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .featured-research-track {
+        scroll-behavior: auto;
+    }
+
+    .project-card {
+        transition: none;
+    }
+}
 </style>
 
 <template data-featured-research-content>
 <div class="section-card">
-    <h5>Highlighted + Current Research</h5>
-    <div class="row g-4 mt-2">
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <img src="pics/compass.png" alt="Compass Screenshot">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        Automated Research Onboarding Aid
-                    </h4>
-                    <p class="card-text">
-                        Utilizing AI to help new researchers identify and explore the gaps in their knowledge and situate themselves into their research team.
-                    </p>
-                    <a class="btn btn-dark"
-                        href="https://reesefairchild.github.io/posters/COMPASS-5-26.pdf"
-                        target="_blank">
-                        Poster
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <img src="pics/citationproj.png" alt="Citation Project Screenshot">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        Analyzing Peer Review of Citations
-                    </h4>
-                    <p class="card-text">
-                        Analyzing how researchers conduct peer review of inline citations: what citations do they prioritize, what challenges do they face, and how do they desire to use GenAI in the process?
-                    </p>
-                    <a class="btn btn-dark"
-                        href="https://arxiv.org/abs/2610.05355"
-                        target="_blank">
-                        Paper
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <img src="pics/llmlitrev.png" alt="Literature Review Screenshot">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        Understanding AI-Generated Literature Reviews
-                    </h4>
-                    <p class="card-text">
-                        Investigating how citation visualizations influence researchers' perceptions of AI-generated literature reviews, particularly how interface design and review quality shape assessments of accuracy, referencing, and synthesis.
-                    </p>
-                    <p><i>Work in Progress</i></p>
-                </div>
-            </div>
-        </div>
+    <div class="featured-research-heading">
+        <h5>Highlighted + Current Research</h5>
+        <p class="featured-research-hint">Scroll to explore →</p>
     </div>
-    <div class="row g-4 mt-2">
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        Aligning LLMs with Researchers' Values
-                    </h4>
-                    <p class="card-text">
-                        Exploring how researchers can specify their individual values, priorities, and methodological preferences to guide LLM behavior and support AI-assisted research while preserving researcher judgment and agency.
-                    </p>
-                    <p><i>Work in Progress</i></p>
-                </div>
+    <div class="featured-research-track"
+        role="region"
+        aria-label="Highlighted and current research projects"
+        tabindex="0">
+        <div class="card project-card">
+            <img src="pics/compass.png" alt="Compass Screenshot">
+            <div class="card-body">
+                <h4 class="card-title">
+                    Automated Research Onboarding Aid
+                </h4>
+                <p class="card-text">
+                    Utilizing AI to help new researchers identify and explore the gaps in their knowledge and situate themselves into their research team.
+                </p>
+                <a class="btn btn-dark"
+                    href="https://reesefairchild.github.io/posters/COMPASS-5-26.pdf"
+                    target="_blank">
+                    Poster
+                </a>
             </div>
         </div>
-
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        AI Usage in Data Science Consulting
-                    </h4>
-                    <p class="card-text">
-                        Considering how GenAI is being used by researchers and data science consulants, and how this is affecting consulting dynamics and statistics in research.
-                    </p>
-                </div>
+        <div class="card project-card">
+            <img src="pics/citationproj.png" alt="Citation Project Screenshot">
+            <div class="card-body">
+                <h4 class="card-title">
+                    Analyzing Peer Review of Citations
+                </h4>
+                <p class="card-text">
+                    Analyzing how researchers conduct peer review of inline citations: what citations do they prioritize, what challenges do they face, and how do they desire to use GenAI in the process?
+                </p>
+                <a class="btn btn-dark"
+                    href="https://arxiv.org/abs/2610.05355"
+                    target="_blank">
+                    Paper
+                </a>
             </div>
         </div>
-
-        <div class="col-lg-4">
-            <div class="card project-card">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        Acknowledgments in HCI Research
-                    </h4>
-                    <p class="card-text">
-                        Examining acknowledgments in HCI publications to understand who contributes to research beyond formal authorship, what contributions are recognized, and how acknowledgment practices reflect the research community.
-                    </p>
-                    <p><i>Work in Progress</i></p>
-                </div>
+        <div class="card project-card">
+            <img src="pics/llmlitrev.png" alt="Literature Review Screenshot">
+            <div class="card-body">
+                <h4 class="card-title">
+                    Understanding AI-Generated Literature Reviews
+                </h4>
+                <p class="card-text">
+                    Investigating how citation visualizations influence researchers' perceptions of AI-generated literature reviews, particularly how interface design and review quality shape assessments of accuracy, referencing, and synthesis.
+                </p>
+                <p><i>Work in Progress</i></p>
+            </div>
+        </div>
+        <div class="card project-card">
+            <div class="card-body">
+                <h4 class="card-title">
+                    Aligning LLMs with Researchers' Values
+                </h4>
+                <p class="card-text">
+                    Exploring how researchers can specify their individual values, priorities, and methodological preferences to guide LLM behavior and support AI-assisted research while preserving researcher judgment and agency.
+                </p>
+                <p><i>Work in Progress</i></p>
+            </div>
+        </div>
+        <div class="card project-card">
+            <div class="card-body">
+                <h4 class="card-title">
+                    AI Usage in Data Science Consulting
+                </h4>
+                <p class="card-text">
+                    Considering how GenAI is being used by researchers and data science consulants, and how this is affecting consulting dynamics and statistics in research.
+                </p>
+            </div>
+        </div>
+        <div class="card project-card">
+            <div class="card-body">
+                <h4 class="card-title">
+                    Acknowledgments in HCI Research
+                </h4>
+                <p class="card-text">
+                    Examining acknowledgments in HCI publications to understand who contributes to research beyond formal authorship, what contributions are recognized, and how acknowledgment practices reflect the research community.
+                </p>
+                <p><i>Work in Progress</i></p>
             </div>
         </div>
     </div>

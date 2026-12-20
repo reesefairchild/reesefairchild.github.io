@@ -13,15 +13,15 @@ link: https://arxiv.org/abs/2610.05355
 pdf: https://arxiv.org/pdf/2610.05355
 tags:
   - Peer Review
-  - Artificial Intelligence
+  - AI in Research
 title: Rethinking Inline Citation Verification in Scholarly Communication
 is_preprint: yes
-venue: arXiv
+venue: Conditionally Accepted to the 2027 CHI Conference on Human Factors in Computing Systems
 venue_tags:
-  - arXiv
+  - CHI
 type:
   - Full Paper
 doi: https://doi.org/10.48550/arXiv.2610.05355
-year: 2026
-date: 10-06
+year: 2027
+date: 05-10
 ---

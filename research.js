@@ -22,6 +22,20 @@ if (publicationRoot) {
         return link;
     };
 
+    const appendVenueText = (container, text) => {
+        const statusPattern = /\b(to appear in|conditionally accepted(?:\s+(?:to|at|for))?|accepted(?:\s+(?:to|at|for))?|under review|in press)\b/gi;
+        let lastIndex = 0;
+
+        text.replace(statusPattern, (match, _status, offset) => {
+            if (offset > lastIndex) container.append(document.createTextNode(text.slice(lastIndex, offset)));
+            container.append(createElement("span", "publication-status", match));
+            lastIndex = offset + match.length;
+            return match;
+        });
+
+        if (lastIndex < text.length) container.append(document.createTextNode(text.slice(lastIndex)));
+    };
+
     const controls = createElement("div", "publication-controls");
     const authorInput = createElement("input", "form-control");
     const venueSelect = createElement("select", "form-select");
@@ -134,13 +148,15 @@ if (publicationRoot) {
 
         if (publication.venue) {
             const venue = publication.venue_url
-                ? createLink(publication.venue_url, publication.venue)
-                : document.createTextNode(publication.venue);
+                ? createLink(publication.venue_url, "")
+                : document.createElement("span");
             const venueWrapper = createElement("i");
+            appendVenueText(venue, publication.venue);
             venueWrapper.append(venue);
             metaLine.replaceChildren(venueWrapper);
         } else {
-            metaLine.append(document.createTextNode("Under Review"));
+            const underReview = createElement("span", "publication-status", "Under Review");
+            metaLine.append(underReview);
         }
         if (publication.award) {
             metaLine.append(
