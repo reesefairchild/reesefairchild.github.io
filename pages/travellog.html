@@ -245,9 +245,7 @@
         { "from": "PSC", "to": "SEA", "date": "2026-01-03", "flight_code": "AS2366" },
         { "from": "SEA", "to": "PSC", "date": "2026-03-20", "flight_code": "AS2100" },
         { "from": "SEA", "to": "PSC", "date": "2026-11-24", "flight_code": "AS2350" },
-        { "from": "PSC", "to": "SEA", "date": "2026-11-29", "flight_code": "AS2247" },
-        { "from": "SEA", "to": "LHR", "date": "2027-12-20", "flight_code": "DL20" },
-        { "from": "LHR", "to": "SEA", "date": "2027-12-27", "flight_code": "DL21" }
+        { "from": "PSC", "to": "SEA", "date": "2026-11-29", "flight_code": "AS2247" }
   ].map(flight => ({ ...flight, parsedDate: new Date(`${flight.date}T12:00:00`) }));
 
   const AIRPORT_NOTES = {
@@ -255,7 +253,6 @@
     "HND":"Research Internship @ University of Tokyo, Tokyo (2026)",
     "PSC":"Hometown + Associates @ Columbia Basin College (2022-24)",
     "TPE":"Research Internship @ Tunghai University, Taichung (2025)",
-    "LHR":"Family Trip to London, England (2027)",
   };
 
   const csvURL = "https://raw.githubusercontent.com/lxndrblz/Airports/main/airports.csv";
