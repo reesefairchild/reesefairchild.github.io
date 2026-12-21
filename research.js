@@ -178,8 +178,11 @@ if (publicationRoot) {
         if (publication.doi) {
             if (links.childNodes.length) links.append(document.createTextNode(" | "));
             const doi = publication.doi.trim();
-            const doiUrl = /^https?:\/\//i.test(doi) ? doi : `https://doi.org/${doi}`;
-            links.append(createLink(doiUrl, "DOI"));
+            const doiIdentifier = doi
+                .replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "")
+                .replace(/^doi:\s*/i, "");
+            links.append(document.createTextNode("DOI: "));
+            links.append(createLink(`https://doi.org/${doiIdentifier}`, doiIdentifier));
         }
 
         if (description) hoverDetails.append(createElement("p", "publication-description", description));

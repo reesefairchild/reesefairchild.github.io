@@ -26,7 +26,7 @@
             <p>
                 {% if page.link %}<a href="{{ page.link | escape }}" rel="noopener">Project page</a>{% endif %}
                 {% if page.pdf %}{% if page.link %} · {% endif %}<a href="{{ page.pdf | escape }}" rel="noopener">PDF</a>{% endif %}
-                {% if page.doi %}{% if page.link or page.pdf %} · {% endif %}<a href="{% if page.doi contains '://' %}{{ page.doi | escape }}{% else %}https://doi.org/{{ page.doi | escape }}{% endif %}" rel="noopener">DOI</a>{% endif %}
+                {% if page.doi %}{% if page.link or page.pdf %} · {% endif %}{% assign doi = page.doi | strip | replace: 'https://doi.org/', '' | replace: 'http://doi.org/', '' | replace: 'https://dx.doi.org/', '' | replace: 'http://dx.doi.org/', '' | replace: 'doi:', '' | strip %}DOI: <a href="https://doi.org/{{ doi | escape }}" rel="noopener">{{ doi | escape }}</a>{% endif %}
             </p>
             {{ content }}
             <p class="mt-4"><a href="{{ '/research.html' | relative_url }}">Back to research</a></p>

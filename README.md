@@ -52,4 +52,4 @@ summary: A brief summary of the paper.
 ---
 ```
 
-`doi` accepts a DOI identifier or a full DOI URL and is displayed after the other publication links. `award` is displayed in bold on a new line after the venue with a star.
+`doi` accepts a DOI identifier or a full DOI URL and is displayed after the other publication links as `DOI: XXX`, with the DOI identifier linked to `https://doi.org/XXX`. `award` is displayed in bold on a new line after the venue with a star.
